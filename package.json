@@ -1,0 +1,12 @@
+{
+  "name": "web-proxy",
+  "version": "1.0.0",
+  "description": "HTTP/HTTPS forward proxy for web browsing",
+  "main": "proxy.js",
+  "scripts": {
+    "start": "node proxy.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
