@@ -24,8 +24,12 @@ const server = http.createServer((req, res) => {
   });
 
   proxyReq.on('error', (err) => {
-    res.writeHead(502);
-    res.end(`Bad Gateway: ${err.message}`);
+    if (!res.headersSent) {
+      res.writeHead(502);
+      res.end(`Bad Gateway: ${err.message}`);
+    } else {
+      res.destroy();
+    }
   });
 
   req.pipe(proxyReq);
