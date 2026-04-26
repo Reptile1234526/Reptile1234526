@@ -1,683 +1,656 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Reptile Rush — Neon Snake</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: #0a0a0f;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      font-family: 'Courier New', monospace;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
-    }
-
-    #game-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 420px;
-      padding: 10px;
-    }
-
-    /* ── Header ── */
-    #header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      padding: 0 4px;
-    }
-
-    .score-box {
-      text-align: center;
-    }
-
-    .score-label {
-      font-size: 10px;
-      color: #555;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .score-value {
-      font-size: 26px;
-      font-weight: bold;
-      color: #0ff;
-      text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
-      line-height: 1;
-    }
-
-    #title-text {
-      font-size: 18px;
-      font-weight: bold;
-      color: #39ff14;
-      text-shadow: 0 0 8px #39ff14;
-      letter-spacing: 2px;
-    }
-
-    /* ── Canvas ── */
-    #canvas-container {
-      position: relative;
-      border: 2px solid #1a1a2e;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 0 30px rgba(0, 255, 255, 0.15), inset 0 0 30px rgba(0,0,0,0.5);
-    }
-
-    canvas {
-      display: block;
-    }
-
-    /* ── Overlay screens ── */
-    .overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0,0,0,0.82);
-      gap: 16px;
-      padding: 20px;
-    }
-
-    .overlay h1 {
-      font-size: 36px;
-      font-weight: bold;
-      letter-spacing: 4px;
-    }
-
-    .overlay p {
-      font-size: 14px;
-      color: #aaa;
-      text-align: center;
-      line-height: 1.6;
-    }
-
-    .neon-btn {
-      background: transparent;
-      border: 2px solid #0ff;
-      color: #0ff;
-      font-family: 'Courier New', monospace;
-      font-size: 16px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      padding: 12px 32px;
-      border-radius: 4px;
-      cursor: pointer;
-      text-shadow: 0 0 8px #0ff;
-      box-shadow: 0 0 12px rgba(0,255,255,0.4), inset 0 0 12px rgba(0,255,255,0.05);
-      transition: all 0.15s;
-      text-transform: uppercase;
-    }
-
-    .neon-btn:active {
-      background: rgba(0,255,255,0.15);
-      box-shadow: 0 0 24px rgba(0,255,255,0.7), inset 0 0 20px rgba(0,255,255,0.15);
-    }
-
-    #start-screen h1 { color: #39ff14; text-shadow: 0 0 15px #39ff14, 0 0 30px #39ff14; }
-    #gameover-screen h1 { color: #ff3939; text-shadow: 0 0 15px #ff3939, 0 0 30px #ff3939; }
-
-    #gameover-score { font-size: 20px; color: #0ff; text-shadow: 0 0 8px #0ff; }
-    #gameover-best  { font-size: 14px; color: #39ff14; text-shadow: 0 0 6px #39ff14; }
-
-    .hidden { display: none !important; }
-
-    /* ── D-Pad ── */
-    #dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 56px);
-      grid-template-rows: repeat(3, 56px);
-      gap: 4px;
-    }
-
-    .dpad-btn {
-      background: rgba(255,255,255,0.04);
-      border: 1.5px solid rgba(0,255,255,0.25);
-      border-radius: 8px;
-      color: #0ff;
-      font-size: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.1s;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .dpad-btn:active, .dpad-btn.pressed {
-      background: rgba(0,255,255,0.18);
-      border-color: #0ff;
-      box-shadow: 0 0 10px rgba(0,255,255,0.4);
-    }
-
-    .dpad-center { border: none; background: transparent; cursor: default; }
-
-    /* level badge */
-    #level-badge {
-      font-size: 12px;
-      color: #f0f;
-      text-shadow: 0 0 6px #f0f;
-      letter-spacing: 2px;
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<title>MTB Shred</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a0a2e;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;overflow:hidden;touch-action:none;user-select:none}
+#ui{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:800px;padding:6px 12px}
+.stat{text-align:center}
+.stat-label{font-size:10px;color:#888;letter-spacing:2px;text-transform:uppercase}
+.stat-val{font-size:22px;font-weight:bold;color:#0ff;text-shadow:0 0 8px #0ff}
+#title{font-size:20px;font-weight:bold;color:#ff6b35;text-shadow:0 0 10px #ff6b35;letter-spacing:3px}
+#trick-display{font-size:16px;font-weight:bold;color:#ffd700;text-shadow:0 0 10px #ffd700;text-align:center;min-height:24px;letter-spacing:2px}
+#canvas-wrap{position:relative;border:2px solid #333;border-radius:8px;overflow:hidden;box-shadow:0 0 40px rgba(255,107,53,0.3)}
+canvas{display:block}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);gap:16px;padding:24px}
+.overlay h1{font-size:38px;font-weight:bold;letter-spacing:4px;text-align:center}
+.overlay p{font-size:13px;color:#aaa;text-align:center;line-height:1.7;max-width:340px}
+.btn{background:transparent;border:2px solid #ff6b35;color:#ff6b35;font-family:'Courier New',monospace;font-size:15px;font-weight:bold;letter-spacing:3px;padding:12px 32px;border-radius:4px;cursor:pointer;text-shadow:0 0 8px #ff6b35;box-shadow:0 0 14px rgba(255,107,53,0.4);transition:all .15s;text-transform:uppercase}
+.btn:active{background:rgba(255,107,53,0.2)}
+.hidden{display:none!important}
+#controls{display:flex;gap:12px;margin-top:8px;width:100%;max-width:800px;justify-content:center}
+.ctrl-group{display:flex;gap:6px}
+.cb{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,107,53,0.4);border-radius:8px;color:#ff6b35;font-size:20px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}
+.cb:active,.cb.pressed{background:rgba(255,107,53,0.2);border-color:#ff6b35;box-shadow:0 0 12px rgba(255,107,53,0.5)}
+#crash-msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:bold;color:#ff3939;text-shadow:0 0 20px #ff3939;letter-spacing:4px;opacity:0;pointer-events:none;transition:opacity .3s}
+</style>
 </head>
 <body>
-
-<div id="game-wrapper">
-  <div id="header">
-    <div class="score-box">
-      <div class="score-label">Score</div>
-      <div class="score-value" id="score-display">0</div>
-    </div>
-    <div style="text-align:center;">
-      <div id="title-text">REPTILE</div>
-      <div id="level-badge">LV 1</div>
-    </div>
-    <div class="score-box">
-      <div class="score-label">Best</div>
-      <div class="score-value" id="best-display">0</div>
-    </div>
+<div id="ui">
+  <div class="stat"><div class="stat-label">Score</div><div class="stat-val" id="score-el">0</div></div>
+  <div><div id="title">MTB SHRED</div><div id="trick-display"></div></div>
+  <div class="stat"><div class="stat-label">Best</div><div class="stat-val" id="best-el">0</div></div>
+</div>
+<div id="canvas-wrap">
+  <canvas id="c"></canvas>
+  <div id="crash-msg">BAILED!</div>
+  <div class="overlay" id="start-screen">
+    <h1 style="color:#ff6b35;text-shadow:0 0 20px #ff6b35">MTB SHRED</h1>
+    <p>Ride down the mountain, hit jumps, and pull tricks!<br/><br/>
+    <b style="color:#ffd700">HOLD ← →</b> to lean<br/>
+    <b style="color:#ffd700">HOLD ↑</b> to pump / accelerate<br/>
+    <b style="color:#ffd700">TAP ↓</b> in air for backflip<br/>
+    <b style="color:#ffd700">TAP ↑</b> in air for frontflip<br/>
+    Don't crash!</p>
+    <button class="btn" id="start-btn">DROP IN</button>
   </div>
-
-  <div id="canvas-container">
-    <canvas id="game-canvas"></canvas>
-
-    <!-- Start Screen -->
-    <div class="overlay" id="start-screen">
-      <h1>REPTILE</h1>
-      <p>Eat the glowing orbs.<br/>Don't hit walls or yourself.<br/>Swipe or use the D-pad to move.</p>
-      <button class="neon-btn" id="start-btn">START</button>
-    </div>
-
-    <!-- Game Over Screen -->
-    <div class="overlay hidden" id="gameover-screen">
-      <h1>GAME OVER</h1>
-      <div id="gameover-score">Score: 0</div>
-      <div id="gameover-best">Best: 0</div>
-      <button class="neon-btn" id="restart-btn">PLAY AGAIN</button>
-    </div>
+  <div class="overlay hidden" id="over-screen">
+    <h1 style="color:#ff3939;text-shadow:0 0 20px #ff3939">BAILED!</h1>
+    <div id="over-score" style="font-size:22px;color:#0ff;text-shadow:0 0 8px #0ff"></div>
+    <div id="over-best" style="font-size:15px;color:#ffd700;text-shadow:0 0 6px #ffd700"></div>
+    <button class="btn" id="restart-btn">TRY AGAIN</button>
   </div>
-
-  <!-- D-Pad Controls -->
-  <div id="dpad">
-    <div></div>
-    <div class="dpad-btn" id="btn-up">▲</div>
-    <div></div>
-    <div class="dpad-btn" id="btn-left">◀</div>
-    <div class="dpad-center"></div>
-    <div class="dpad-btn" id="btn-right">▶</div>
-    <div></div>
-    <div class="dpad-btn" id="btn-down">▼</div>
-    <div></div>
+</div>
+<div id="controls">
+  <div class="ctrl-group">
+    <div class="cb" id="cb-left">◀</div>
+    <div class="cb" id="cb-right">▶</div>
+  </div>
+  <div class="ctrl-group">
+    <div class="cb" id="cb-up">▲</div>
+    <div class="cb" id="cb-down">▼</div>
   </div>
 </div>
 
 <script>
 (() => {
-  // ── Config ──────────────────────────────────────────────
-  const CELL = 18;
-  const COLS = 22;
-  const ROWS = 22;
-  const W = COLS * CELL;
-  const H = ROWS * CELL;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
 
-  const BASE_INTERVAL = 140; // ms per tick
-  const MIN_INTERVAL  = 55;
+// Canvas size
+const W = Math.min(window.innerWidth - 4, 800);
+const H = Math.min(window.innerHeight - 160, 420);
+canvas.width = W;
+canvas.height = H;
 
-  const COLORS = {
-    bg:         '#060610',
-    gridLine:   'rgba(255,255,255,0.03)',
-    head:       '#39ff14',
-    headGlow:   '#39ff14',
-    body:       '#00cc44',
-    bodyDim:    '#006622',
-    food:       '#ff2079',
-    foodGlow:   '#ff2079',
-    bonusFood:  '#ffd700',
-    bonusGlow:  '#ffd700',
-    wall:       '#1a1a3a',
-    wallGlow:   'rgba(0,255,255,0.2)',
-    particle:   ['#ff2079','#0ff','#39ff14','#f0f','#ffd700'],
-  };
+// ── Terrain generation ──────────────────────────────────────
+const SEG = 60; // pixels per terrain segment
+const TOTAL_SEGS = 300;
+let terrain = [];
 
-  // ── Canvas setup ────────────────────────────────────────
-  const canvas = document.getElementById('game-canvas');
-  const ctx    = canvas.getContext('2d');
-  canvas.width  = W;
-  canvas.height = H;
-
-  // Scale canvas container to fit viewport
-  function fitCanvas() {
-    const available = Math.min(window.innerWidth - 20, 420) - 20;
-    const scale = Math.min(1, available / W);
-    const container = document.getElementById('canvas-container');
-    container.style.width  = (W * scale) + 'px';
-    container.style.height = (H * scale) + 'px';
-    canvas.style.width  = (W * scale) + 'px';
-    canvas.style.height = (H * scale) + 'px';
+function buildTerrain() {
+  terrain = [];
+  let y = H * 0.55;
+  let slope = 0;
+  for (let i = 0; i < TOTAL_SEGS; i++) {
+    terrain.push({ x: i * SEG, y });
+    // vary slope
+    if (i < 3) { y += 8; continue; } // flat start
+    const r = Math.random();
+    if (r < 0.15) slope = -3 + Math.random() * 6; // jump ramp
+    else if (r < 0.3) slope += (Math.random() - 0.5) * 4;
+    slope = Math.max(-12, Math.min(18, slope));
+    y = Math.max(H * 0.25, Math.min(H * 0.82, y + slope));
   }
-  fitCanvas();
-  window.addEventListener('resize', fitCanvas);
+  terrain.push({ x: TOTAL_SEGS * SEG, y }); // cap
+}
 
-  // ── State ────────────────────────────────────────────────
-  let snake, dir, nextDir, food, bonusFood, bonusTimer;
-  let score, best, level, tickInterval, gameLoop, running;
-  let particles = [];
-  let flashTimer = 0;
+function terrainYAt(worldX) {
+  const seg = Math.floor(worldX / SEG);
+  const t = (worldX % SEG) / SEG;
+  const a = terrain[Math.max(0, Math.min(seg, terrain.length - 1))];
+  const b = terrain[Math.max(0, Math.min(seg + 1, terrain.length - 1))];
+  if (!a || !b) return H * 0.6;
+  return a.y + (b.y - a.y) * t;
+}
 
-  // ── Persistence ──────────────────────────────────────────
-  function loadBest() {
-    return parseInt(localStorage.getItem('reptile_best') || '0', 10);
+function terrainAngleAt(worldX) {
+  const y1 = terrainYAt(worldX - 1);
+  const y2 = terrainYAt(worldX + 1);
+  return Math.atan2(y2 - y1, 2);
+}
+
+// ── Bike physics ──────────────────────────────────────────────
+let bx, by, bvx, bvy, bAngle, bAngVel;
+let onGround, crashed, suspOffset, suspVel;
+let cameraX;
+let score, best, combo, airTime, trickAngle, lastGroundAngle;
+let trickMsg, trickTimer;
+let particles = [];
+let running = false;
+
+const GRAVITY = 0.45;
+const FRICTION = 0.988;
+const AIR_FRICTION = 0.998;
+const MAX_SPEED = 14;
+
+function initBike() {
+  bx = SEG * 2;
+  by = terrainYAt(bx) - 24;
+  bvx = 2.5;
+  bvy = 0;
+  bAngle = terrainAngleAt(bx);
+  bAngVel = 0;
+  onGround = true;
+  crashed = false;
+  suspOffset = 0;
+  suspVel = 0;
+  cameraX = 0;
+  score = 0;
+  combo = 0;
+  airTime = 0;
+  trickAngle = 0;
+  lastGroundAngle = 0;
+  trickMsg = '';
+  trickTimer = 0;
+  particles = [];
+}
+
+// ── Input ─────────────────────────────────────────────────────
+const keys = {};
+document.addEventListener('keydown', e => {
+  keys[e.key] = true;
+  if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+});
+document.addEventListener('keyup', e => { keys[e.key] = false; });
+
+function setupBtn(id, key) {
+  const el = document.getElementById(id);
+  el.addEventListener('pointerdown', e => { e.preventDefault(); keys[key] = true; el.classList.add('pressed'); });
+  el.addEventListener('pointerup', () => { keys[key] = false; el.classList.remove('pressed'); });
+  el.addEventListener('pointerleave', () => { keys[key] = false; el.classList.remove('pressed'); });
+}
+setupBtn('cb-left', 'ArrowLeft');
+setupBtn('cb-right', 'ArrowRight');
+setupBtn('cb-up', 'ArrowUp');
+setupBtn('cb-down', 'ArrowDown');
+
+// ── Particles ─────────────────────────────────────────────────
+function burst(x, y, color, n = 12) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 1 + Math.random() * 4;
+    particles.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s-2, life: 1, decay: 0.03+Math.random()*0.04, r: 2+Math.random()*3, color });
   }
-  function saveBest(v) {
-    localStorage.setItem('reptile_best', v);
+}
+function dirtKick(x, y) {
+  for (let i = 0; i < 5; i++) {
+    particles.push({ x, y, vx: (Math.random()-0.8)*3, vy: -Math.random()*3, life: 1, decay: 0.07, r: 2+Math.random()*2, color: '#a0522d' });
   }
+}
 
-  // ── Init ─────────────────────────────────────────────────
-  function init() {
-    snake = [
-      { x: 10, y: 11 },
-      { x:  9, y: 11 },
-      { x:  8, y: 11 },
-    ];
-    dir      = { x: 1, y: 0 };
-    nextDir  = { x: 1, y: 0 };
-    score    = 0;
-    level    = 1;
-    bonusFood  = null;
-    bonusTimer = 0;
-    particles  = [];
-    flashTimer = 0;
+// ── Trick scoring ─────────────────────────────────────────────
+let prevTrickAngle = 0;
+let rotations = 0;
+let flipDir = 0;
 
-    best = loadBest();
+function checkLanding() {
+  const fullFlips = Math.floor(Math.abs(rotations) / (Math.PI * 2));
+  let pts = 0;
+  let msg = '';
+  if (fullFlips >= 1) {
+    const name = rotations < 0 ? 'BACKFLIP' : 'FRONTFLIP';
+    pts = fullFlips * 500 * (1 + combo);
+    msg = fullFlips > 1 ? `DOUBLE ${name}!` : `${name}!`;
+    combo++;
+    burst(bx - cameraX, by, '#ffd700', 20);
+  } else if (airTime > 40) {
+    pts = Math.floor(airTime * 2 * (1 + combo * 0.5));
+    msg = airTime > 80 ? 'HUGE AIR!' : 'BIG AIR!';
+    combo++;
+  }
+  if (pts > 0) {
+    score += pts;
+    showTrick(msg + ' +' + pts);
     updateHUD();
-    spawnFood();
-    startLoop();
   }
+  rotations = 0;
+  flipDir = 0;
+  airTime = 0;
+}
 
-  function updateHUD() {
-    document.getElementById('score-display').textContent = score;
-    document.getElementById('best-display').textContent  = best;
-    document.getElementById('level-badge').textContent   = 'LV ' + level;
-  }
+function showTrick(msg) {
+  trickMsg = msg;
+  trickTimer = 90;
+  document.getElementById('trick-display').textContent = msg;
+}
 
-  // ── Food ─────────────────────────────────────────────────
-  function randomCell(exclude = []) {
-    let cell;
-    let attempts = 0;
-    do {
-      cell = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) };
-      attempts++;
-    } while (
-      attempts < 200 &&
-      (exclude.some(c => c.x === cell.x && c.y === cell.y) ||
-       snake.some(s => s.x === cell.x && s.y === cell.y))
-    );
-    return cell;
-  }
+// ── Update ─────────────────────────────────────────────────────
+function update() {
+  if (!running || crashed) return;
 
-  function spawnFood() {
-    food = randomCell(bonusFood ? [bonusFood] : []);
-  }
+  const groundY = terrainYAt(bx);
+  const groundAngle = terrainAngleAt(bx);
+  const wasOnGround = onGround;
+  onGround = by >= groundY - 28 && bvy >= -1;
 
-  function maybeSpawnBonus() {
-    if (!bonusFood && score > 0 && score % 30 === 0) {
-      bonusFood  = randomCell([food]);
-      bonusTimer = 80; // ticks before it disappears
-    }
-  }
-
-  // ── Game Loop ────────────────────────────────────────────
-  function startLoop() {
-    running = true;
-    tickInterval = Math.max(MIN_INTERVAL, BASE_INTERVAL - (level - 1) * 8);
-    clearInterval(gameLoop);
-    gameLoop = setInterval(tick, tickInterval);
-    requestAnimationFrame(render);
-  }
-
-  function tick() {
-    if (!running) return;
-
-    dir = { ...nextDir };
-    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-    // Wall collision
-    if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
-      return gameOver();
-    }
-    // Self collision
-    if (snake.some(s => s.x === head.x && s.y === head.y)) {
-      return gameOver();
-    }
-
-    snake.unshift(head);
-
-    // Eat food
-    if (head.x === food.x && head.y === food.y) {
-      score += 10 * level;
-      if (score > best) { best = score; saveBest(best); }
-      level = Math.floor(score / 100) + 1;
-      tickInterval = Math.max(MIN_INTERVAL, BASE_INTERVAL - (level - 1) * 8);
-      clearInterval(gameLoop);
-      gameLoop = setInterval(tick, tickInterval);
-      flashTimer = 6;
-      spawnParticles(food.x, food.y, COLORS.food);
-      spawnFood();
-      maybeSpawnBonus();
-      updateHUD();
-    } else {
-      snake.pop();
-    }
-
-    // Eat bonus
-    if (bonusFood && head.x === bonusFood.x && head.y === bonusFood.y) {
-      score += 50 * level;
-      if (score > best) { best = score; saveBest(best); }
-      spawnParticles(bonusFood.x, bonusFood.y, COLORS.bonusFood);
-      bonusFood  = null;
-      bonusTimer = 0;
-      flashTimer = 10;
-      updateHUD();
-    }
-
-    if (bonusFood) {
-      bonusTimer--;
-      if (bonusTimer <= 0) bonusFood = null;
-    }
-  }
-
-  function gameOver() {
-    running = false;
-    clearInterval(gameLoop);
-    spawnParticles(snake[0].x, snake[0].y, '#ff3939', 20);
-
-    setTimeout(() => {
-      document.getElementById('gameover-score').textContent = 'Score: ' + score;
-      document.getElementById('gameover-best').textContent  = 'Best: '  + best;
-      document.getElementById('gameover-screen').classList.remove('hidden');
-    }, 600);
-  }
-
-  // ── Particles ─────────────────────────────────────────────
-  function spawnParticles(cx, cy, color, count = 10) {
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 1.5 + Math.random() * 3;
-      particles.push({
-        x:  (cx + 0.5) * CELL,
-        y:  (cy + 0.5) * CELL,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        life: 1,
-        decay: 0.04 + Math.random() * 0.04,
-        size: 2 + Math.random() * 3,
-        color: typeof color === 'string' ? color
-               : COLORS.particle[Math.floor(Math.random() * COLORS.particle.length)],
-      });
-    }
-  }
-
-  // ── Render ───────────────────────────────────────────────
-  let lastTime = 0;
-  function render(ts) {
-    requestAnimationFrame(render);
-    const dt = ts - lastTime;
-    lastTime = ts;
-
-    // Background
-    ctx.fillStyle = COLORS.bg;
-    ctx.fillRect(0, 0, W, H);
-
-    // Grid
-    ctx.strokeStyle = COLORS.gridLine;
-    ctx.lineWidth = 1;
-    for (let x = 0; x <= COLS; x++) {
-      ctx.beginPath(); ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, H); ctx.stroke();
-    }
-    for (let y = 0; y <= ROWS; y++) {
-      ctx.beginPath(); ctx.moveTo(0, y * CELL); ctx.lineTo(W, y * CELL); ctx.stroke();
-    }
-
-    // Flash effect on eat
-    if (flashTimer > 0) {
-      ctx.fillStyle = `rgba(255,255,255,${flashTimer * 0.015})`;
-      ctx.fillRect(0, 0, W, H);
-      flashTimer--;
-    }
-
-    // Snake
-    for (let i = snake.length - 1; i >= 0; i--) {
-      const seg = snake[i];
-      const t   = i / snake.length;
-      const isHead = i === 0;
-
-      ctx.save();
-      const px = seg.x * CELL + 1;
-      const py = seg.y * CELL + 1;
-      const sz = CELL - 2;
-
-      if (isHead) {
-        ctx.shadowColor = COLORS.headGlow;
-        ctx.shadowBlur  = 16;
-        ctx.fillStyle   = COLORS.head;
-      } else {
-        const brightness = Math.floor(lerp(255, 60, t));
-        ctx.shadowColor = COLORS.head;
-        ctx.shadowBlur  = 6 * (1 - t);
-        ctx.fillStyle   = `rgb(0, ${brightness}, ${Math.floor(brightness * 0.5)})`;
+  if (onGround) {
+    by = groundY - 24;
+    if (!wasOnGround) {
+      // landing
+      checkLanding();
+      dirtKick(bx - cameraX + 8, by + 20);
+      if (Math.abs(bAngle - groundAngle) > 0.8) {
+        doCrash();
+        return;
       }
-
-      roundRect(ctx, px, py, sz, sz, isHead ? 6 : 4);
-      ctx.fill();
-
-      // Eyes on head
-      if (isHead) {
-        ctx.shadowBlur = 0;
-        ctx.fillStyle  = '#000';
-        const ex = dir.x === 0 ? 0 : dir.x > 0 ? 4 : -4;
-        const ey = dir.y === 0 ? 0 : dir.y > 0 ? 4 : -4;
-        const cx2 = seg.x * CELL + CELL / 2;
-        const cy2 = seg.y * CELL + CELL / 2;
-        const perp = { x: -dir.y, y: dir.x };
-        // two eyes perpendicular to movement
-        drawEye(ctx, cx2 + dir.x * 3 + perp.x * 3.5, cy2 + dir.y * 3 + perp.y * 3.5, 2);
-        drawEye(ctx, cx2 + dir.x * 3 - perp.x * 3.5, cy2 + dir.y * 3 - perp.y * 3.5, 2);
-      }
-      ctx.restore();
+      bvy = 0;
+      bAngVel *= 0.2;
     }
 
-    // Food
-    drawOrb(ctx, food, COLORS.food, COLORS.foodGlow, ts);
+    // align bike to slope
+    const targetAngle = groundAngle;
+    bAngle += (targetAngle - bAngle) * 0.25;
 
-    // Bonus food
-    if (bonusFood) {
-      const pulse = bonusTimer < 20 ? (bonusTimer % 4 < 2 ? 0.3 : 1) : 1;
-      ctx.globalAlpha = pulse;
-      drawOrb(ctx, bonusFood, COLORS.bonusFood, COLORS.bonusGlow, ts, 1.3);
-      ctx.globalAlpha = 1;
+    // rolling: gravity component along slope
+    const slopeForce = Math.sin(groundAngle) * 0.6;
+    bvx += slopeForce;
+
+    // pedal / brake
+    if (keys['ArrowUp']) bvx += 0.35;
+
+    // friction
+    bvx *= FRICTION;
+    bvy = 0;
+    bAngVel = 0;
+
+    // lean
+    if (keys['ArrowLeft']) bAngle -= 0.04;
+    if (keys['ArrowRight']) bAngle += 0.04;
+
+    // suspension
+    const dy = groundY - (by + 24);
+    suspVel += dy * 0.4;
+    suspVel *= 0.6;
+    suspOffset = Math.max(-8, Math.min(8, suspOffset + suspVel));
+
+    dirtKick(bx - cameraX, by + 22);
+
+    // score for distance
+    score += Math.max(0, Math.floor(bvx * 0.2));
+    updateHUD();
+
+    lastGroundAngle = groundAngle;
+  } else {
+    // air
+    airTime++;
+    bvy += GRAVITY;
+    bvx *= AIR_FRICTION;
+
+    // air rotation tricks
+    if (keys['ArrowDown']) {
+      bAngVel -= 0.09; // backflip
     }
-
-    // Particles
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x  += p.vx;
-      p.y  += p.vy;
-      p.vy += 0.15;
-      p.vx *= 0.95;
-      p.life -= p.decay;
-      if (p.life <= 0) { particles.splice(i, 1); continue; }
-
-      ctx.save();
-      ctx.globalAlpha = p.life;
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur  = 8;
-      ctx.fillStyle   = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+    if (keys['ArrowUp']) {
+      bAngVel += 0.07; // frontflip
     }
+    // lean in air
+    if (keys['ArrowLeft']) bAngVel -= 0.04;
+    if (keys['ArrowRight']) bAngVel += 0.04;
 
-    // Border glow
-    ctx.save();
-    ctx.strokeStyle = COLORS.wallGlow;
-    ctx.lineWidth   = 3;
-    ctx.shadowColor = '#0ff';
-    ctx.shadowBlur  = 12;
-    ctx.strokeRect(1, 1, W - 2, H - 2);
-    ctx.restore();
+    bAngVel *= 0.97;
+    bAngle += bAngVel;
+    rotations += bAngVel;
   }
 
-  function drawOrb(ctx, cell, color, glow, ts, scale = 1) {
-    const pulse = 0.5 + 0.5 * Math.sin(ts * 0.004);
-    const cx = (cell.x + 0.5) * CELL;
-    const cy = (cell.y + 0.5) * CELL;
-    const r  = (CELL / 2 - 2) * scale;
+  bvx = Math.max(0.5, Math.min(MAX_SPEED, bvx));
+  bx += bvx;
+  by += bvy;
 
-    ctx.save();
-    ctx.shadowColor = glow;
-    ctx.shadowBlur  = 12 + 8 * pulse;
-    ctx.fillStyle   = color;
+  // fall off bottom
+  if (by > H + 100) doCrash();
 
-    // outer ring
-    ctx.globalAlpha = 0.3;
+  // camera follows bike with lookahead
+  const targetCam = bx - W * 0.3;
+  cameraX += (targetCam - cameraX) * 0.1;
+
+  if (trickTimer > 0) {
+    trickTimer--;
+    if (trickTimer === 0) document.getElementById('trick-display').textContent = '';
+  }
+}
+
+function doCrash() {
+  crashed = true;
+  burst(bx - cameraX, by, '#ff3939', 25);
+  burst(bx - cameraX, by, '#ffd700', 15);
+  document.getElementById('crash-msg').style.opacity = '1';
+  setTimeout(() => {
+    document.getElementById('crash-msg').style.opacity = '0';
+    if (score > best) { best = score; localStorage.setItem('mtb_best', best); }
+    document.getElementById('over-score').textContent = 'Score: ' + score;
+    document.getElementById('over-best').textContent  = 'Best: '  + best;
+    document.getElementById('over-screen').classList.remove('hidden');
+  }, 800);
+}
+
+function updateHUD() {
+  document.getElementById('score-el').textContent = score;
+  document.getElementById('best-el').textContent  = best;
+}
+
+// ── Render ──────────────────────────────────────────────────
+function drawTerrain() {
+  // sky gradient
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#0d0221');
+  sky.addColorStop(1, '#1a0a2e');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  // mountains bg
+  ctx.fillStyle = 'rgba(40,20,80,0.6)';
+  for (let i = 0; i < 6; i++) {
+    const mx = ((i * 300 - cameraX * 0.15) % (W + 300)) - 100;
     ctx.beginPath();
-    ctx.arc(cx, cy, r + 2 * pulse, 0, Math.PI * 2);
+    ctx.moveTo(mx, H);
+    ctx.lineTo(mx + 150, H * 0.3 - i * 15);
+    ctx.lineTo(mx + 300, H);
     ctx.fill();
-
-    // core
-    ctx.globalAlpha = 1;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * (0.85 + 0.15 * pulse), 0, Math.PI * 2);
-    ctx.fill();
-
-    // highlight
-    ctx.shadowBlur = 0;
-    ctx.globalAlpha = 0.7;
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(cx - r * 0.3, cy - r * 0.3, r * 0.25, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
   }
 
-  function drawEye(ctx, x, y, r) {
+  // trees
+  ctx.fillStyle = '#0d3d1f';
+  for (let i = 0; i < TOTAL_SEGS; i++) {
+    if (i % 4 !== 0) continue;
+    const wx = i * SEG;
+    const sx = wx - cameraX;
+    if (sx < -60 || sx > W + 60) continue;
+    const ty = terrainYAt(wx);
     ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(x - 0.5, y - 0.5, r * 0.4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y,     x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h,     x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y,         x + r, y);
+    ctx.moveTo(sx, ty - 5);
+    ctx.lineTo(sx - 12, ty - 45);
+    ctx.lineTo(sx + 12, ty - 45);
     ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(sx, ty - 35);
+    ctx.lineTo(sx - 9, ty - 70);
+    ctx.lineTo(sx + 9, ty - 70);
+    ctx.closePath();
+    ctx.fill();
   }
 
-  function lerp(a, b, t) { return a + (b - a) * t; }
-
-  // ── Input ────────────────────────────────────────────────
-  function tryDir(nx, ny) {
-    // Prevent reversing
-    if (nx === -dir.x && ny === -dir.y) return;
-    nextDir = { x: nx, y: ny };
+  // terrain fill
+  ctx.beginPath();
+  ctx.moveTo(terrain[0].x - cameraX, H + 10);
+  for (let i = 0; i < terrain.length; i++) {
+    const sx = terrain[i].x - cameraX;
+    if (sx < -SEG || sx > W + SEG) continue;
+    ctx.lineTo(sx, terrain[i].y);
   }
+  ctx.lineTo(terrain[terrain.length-1].x - cameraX, H + 10);
+  ctx.closePath();
 
-  // Keyboard
-  document.addEventListener('keydown', e => {
-    if (!running) return;
-    const map = {
-      ArrowUp: [0,-1], w: [0,-1], W: [0,-1],
-      ArrowDown: [0,1], s: [0,1], S: [0,1],
-      ArrowLeft: [-1,0], a: [-1,0], A: [-1,0],
-      ArrowRight: [1,0], d: [1,0], D: [1,0],
-    };
-    if (map[e.key]) { e.preventDefault(); tryDir(...map[e.key]); }
-  });
+  const grad = ctx.createLinearGradient(0, H*0.3, 0, H);
+  grad.addColorStop(0, '#4a7c3f');
+  grad.addColorStop(0.15, '#3d6b33');
+  grad.addColorStop(0.3, '#5c3d1e');
+  grad.addColorStop(1, '#3a2010');
+  ctx.fillStyle = grad;
+  ctx.fill();
 
-  // D-Pad buttons
-  function addDpadBtn(id, nx, ny) {
-    const btn = document.getElementById(id);
-    btn.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      if (!running) return;
-      btn.classList.add('pressed');
-      tryDir(nx, ny);
-    });
-    btn.addEventListener('pointerup',   () => btn.classList.remove('pressed'));
-    btn.addEventListener('pointerleave',() => btn.classList.remove('pressed'));
+  // terrain outline
+  ctx.beginPath();
+  let first = true;
+  for (let i = 0; i < terrain.length; i++) {
+    const sx = terrain[i].x - cameraX;
+    if (sx < -SEG || sx > W + SEG) continue;
+    if (first) { ctx.moveTo(sx, terrain[i].y); first = false; }
+    else ctx.lineTo(sx, terrain[i].y);
   }
-  addDpadBtn('btn-up',    0, -1);
-  addDpadBtn('btn-down',  0,  1);
-  addDpadBtn('btn-left', -1,  0);
-  addDpadBtn('btn-right', 1,  0);
+  ctx.strokeStyle = '#6abf5e';
+  ctx.lineWidth = 3;
+  ctx.stroke();
 
-  // Swipe
-  let touchStart = null;
-  const container = document.getElementById('canvas-container');
+  // rocks
+  ctx.fillStyle = '#555';
+  for (let i = 0; i < TOTAL_SEGS; i++) {
+    if (i % 7 !== 3) continue;
+    const wx = i * SEG + 20;
+    const sx = wx - cameraX;
+    if (sx < -40 || sx > W + 40) continue;
+    const ry = terrainYAt(wx);
+    ctx.beginPath();
+    ctx.ellipse(sx, ry - 4, 8, 5, 0, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
 
-  container.addEventListener('touchstart', e => {
-    e.preventDefault();
-    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, { passive: false });
+function drawBike() {
+  const sx = bx - cameraX;
+  const sy = by + suspOffset;
 
-  container.addEventListener('touchend', e => {
-    if (!running || !touchStart) return;
-    e.preventDefault();
-    const dx = e.changedTouches[0].clientX - touchStart.x;
-    const dy = e.changedTouches[0].clientY - touchStart.y;
-    touchStart = null;
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.rotate(bAngle);
 
-    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; // too small
+  // shadow
+  ctx.save();
+  ctx.globalAlpha = 0.3;
+  ctx.fillStyle = '#000';
+  ctx.ellipse(0, 20, 22, 5, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
 
-    if (Math.abs(dx) > Math.abs(dy)) {
-      tryDir(dx > 0 ? 1 : -1, 0);
-    } else {
-      tryDir(0, dy > 0 ? 1 : -1);
-    }
-  }, { passive: false });
+  // rear wheel
+  drawWheel(ctx, -14, 14, 11);
+  // front wheel
+  drawWheel(ctx, 14, 14, 11);
 
-  // ── Buttons ──────────────────────────────────────────────
-  document.getElementById('start-btn').addEventListener('click', () => {
-    document.getElementById('start-screen').classList.add('hidden');
-    init();
-  });
+  // frame
+  ctx.strokeStyle = '#ff6b35';
+  ctx.lineWidth = 3;
+  ctx.shadowColor = '#ff6b35';
+  ctx.shadowBlur = 8;
+  // main triangle
+  ctx.beginPath();
+  ctx.moveTo(-14, 14); // rear axle
+  ctx.lineTo(-4, -8);  // seat tube top
+  ctx.lineTo(14, 14);  // front axle
+  ctx.strokeStyle = '#ff6b35';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-4, -8);
+  ctx.lineTo(-14, 14);
+  ctx.stroke();
 
-  document.getElementById('restart-btn').addEventListener('click', () => {
-    document.getElementById('gameover-screen').classList.add('hidden');
-    init();
-  });
+  // top tube
+  ctx.beginPath();
+  ctx.moveTo(-4, -8);
+  ctx.lineTo(8, -6);
+  ctx.strokeStyle = '#ff9a70';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
 
-  // Init best display on load
-  document.getElementById('best-display').textContent = loadBest();
+  // fork
+  ctx.beginPath();
+  ctx.moveTo(8, -6);
+  ctx.lineTo(14, 14);
+  ctx.strokeStyle = '#ff6b35';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
 
-  // Start render loop (idle — shows static canvas until game starts)
+  // handlebar
+  ctx.beginPath();
+  ctx.moveTo(6, -10);
+  ctx.lineTo(12, -14);
+  ctx.strokeStyle = '#ccc';
+  ctx.lineWidth = 2;
+  ctx.shadowBlur = 0;
+  ctx.stroke();
+
+  // seat
+  ctx.beginPath();
+  ctx.moveTo(-8, -11);
+  ctx.lineTo(-1, -11);
+  ctx.strokeStyle = '#ccc';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // rider
+  drawRider(ctx);
+
+  ctx.restore();
+}
+
+function drawWheel(ctx, x, y, r) {
+  ctx.save();
+  ctx.shadowColor = '#0ff';
+  ctx.shadowBlur = 6;
+  ctx.strokeStyle = '#0ff';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.stroke();
+  // spokes
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = 0.5;
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(a)*r, y + Math.sin(a)*r);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // hub
+  ctx.fillStyle = '#0ff';
+  ctx.beginPath();
+  ctx.arc(x, y, 2.5, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawRider(ctx) {
+  // body
+  ctx.strokeStyle = '#ff6b35';
+  ctx.lineWidth = 3;
+  ctx.shadowColor = '#ff6b35';
+  ctx.shadowBlur = 6;
+  // torso
+  ctx.beginPath();
+  ctx.moveTo(0, 5);
+  ctx.lineTo(4, -14);
+  ctx.stroke();
+  // head
+  ctx.fillStyle = '#ffcc99';
+  ctx.shadowColor = '#ffcc99';
+  ctx.shadowBlur = 4;
+  ctx.beginPath();
+  ctx.arc(5, -18, 5, 0, Math.PI*2);
+  ctx.fill();
+  // helmet
+  ctx.fillStyle = '#ff3939';
+  ctx.beginPath();
+  ctx.arc(5, -20, 5, Math.PI, 0);
+  ctx.fill();
+  // arms
+  ctx.strokeStyle = '#ff9a70';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(2, -10);
+  ctx.lineTo(10, -12);
+  ctx.stroke();
+  // legs
+  ctx.beginPath();
+  ctx.moveTo(0, 5);
+  ctx.lineTo(-8, 10);
+  ctx.lineTo(-12, 15);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, 5);
+  ctx.lineTo(6, 10);
+  ctx.lineTo(10, 15);
+  ctx.stroke();
+}
+
+function drawParticles() {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.vx *= 0.95;
+    p.life -= p.decay;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = p.life;
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = 6;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// speedometer
+function drawHUD() {
+  const speed = Math.floor(bvx * 6);
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.beginPath();
+  ctx.roundRect(W - 90, 8, 82, 42, 6);
+  ctx.fill();
+  ctx.fillStyle = '#aaa';
+  ctx.font = '10px Courier New';
+  ctx.fillText('SPEED', W - 82, 22);
+  ctx.fillStyle = '#0ff';
+  ctx.font = 'bold 20px Courier New';
+  ctx.fillText(speed + ' km/h', W - 85, 42);
+  ctx.restore();
+
+  // combo meter
+  if (combo > 1) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.beginPath();
+    ctx.roundRect(8, 8, 90, 42, 6);
+    ctx.fill();
+    ctx.fillStyle = '#ffd700';
+    ctx.font = '10px Courier New';
+    ctx.fillText('COMBO', 16, 22);
+    ctx.font = 'bold 20px Courier New';
+    ctx.fillText('x' + combo, 16, 42);
+    ctx.restore();
+  }
+}
+
+function render() {
   requestAnimationFrame(render);
+  ctx.clearRect(0, 0, W, H);
+  drawTerrain();
+  drawParticles();
+  if (!crashed || particles.length > 0) drawBike();
+  drawHUD();
+}
+
+function gameLoop() {
+  setInterval(update, 1000/60);
+}
+
+// ── Start ─────────────────────────────────────────────────────
+best = parseInt(localStorage.getItem('mtb_best') || '0');
+updateHUD();
+buildTerrain();
+initBike();
+requestAnimationFrame(render);
+gameLoop();
+
+document.getElementById('start-btn').addEventListener('click', () => {
+  document.getElementById('start-screen').classList.add('hidden');
+  running = true;
+});
+
+document.getElementById('restart-btn').addEventListener('click', () => {
+  document.getElementById('over-screen').classList.add('hidden');
+  buildTerrain();
+  initBike();
+  running = true;
+});
+
 })();
 </script>
 </body>
